@@ -56,123 +56,189 @@
     </section>
 
 
-    <!-- Main Dashboard -->
-    <section id="dashboard-section" hidden>
+<!-- Main Dashboard -->
+<section id="dashboard-section" hidden>
 
-        <header class="navbar">
-            <h1>Task<span>Flow</span></h1>
+    <div class="app-shell">
 
-            <div class="user-info">
-                <span id="welcome-user">Welcome!</span>
-                <button id="logout-btn">Logout</button>
-            </div>
-        </header>
+        <!-- Sidebar -->
+        <aside class="sidebar">
 
-        <main class="dashboard">
+            <a href="#overview" class="brand">
+                Task<span>Flow</span>
+            </a>
 
-            <div class="dashboard-heading">
-                <div>
-                    <h2>My Dashboard</h2>
-                    <p>Organize your work and achieve your goals.</p>
-                </div>
+            <p class="sidebar-label">WORKSPACE</p>
 
-                <button id="add-task-btn">+ Add New Task</button>
-            </div>
+            <nav class="sidebar-nav">
+                <a href="#overview" class="sidebar-link active">
+                    <span>⌂</span> Overview
+                </a>
 
-            <!-- Task Summary -->
-            <div class="summary-cards">
+                <a href="#my-tasks" class="sidebar-link">
+                    <span>▤</span> My Tasks
+                </a>
+            </nav>
 
-                <div class="summary-card">
-                    <h3>Total Tasks</h3>
-                    <p id="total-count">0</p>
-                </div>
-
-                <div class="summary-card">
-                    <h3>Pending</h3>
-                    <p id="pending-count">0</p>
-                </div>
-
-                <div class="summary-card">
-                    <h3>In Progress</h3>
-                    <p id="progress-count">0</p>
-                </div>
-
-                <div class="summary-card">
-                    <h3>Completed</h3>
-                    <p id="completed-count">0</p>
-                </div>
-
+            <div class="sidebar-bottom">
+                <div class="sidebar-decoration">✦</div>
+                <h3>Stay Focused!</h3>
+                <p>Small steps every day lead to big achievements.</p>
             </div>
 
+        </aside>
 
-            <!-- Add / Edit Task Form -->
-            <div id="task-form-container" hidden>
+        <!-- Main Content -->
+        <div class="app-main">
 
-                <h2 id="task-form-title">Create New Task</h2>
+            <!-- Top Header -->
+            <header class="topbar">
 
-                <form id="task-form">
+                <div class="topbar-heading">
+                    <p class="eyebrow">YOUR WORKSPACE</p>
+                    <h1>TaskFlow Dashboard</h1>
+                </div>
 
-                    <input type="hidden" id="task-id">
+                <div class="user-info">
+                    <span id="welcome-user">Welcome!</span>
+                    <button id="logout-btn">Logout</button>
+                </div>
 
-                    <label for="task-title">Task Title</label>
-                    <input type="text" id="task-title"
-                        placeholder="Enter task title" required>
+            </header>
 
-                    <label for="task-description">Description</label>
-                    <textarea id="task-description"
-                        placeholder="Enter task description"></textarea>
+            <main class="dashboard" id="overview">
 
-                    <label for="task-date">Due Date</label>
-                    <input type="date" id="task-date" required>
+                <!-- Dashboard Heading -->
+                <div class="dashboard-heading">
 
-                    <label for="task-status">Status</label>
-                    <select id="task-status">
-                        <option value="Pending">Pending</option>
-                        <option value="In Progress">In Progress</option>
-                        <option value="Completed">Completed</option>
-                    </select>
+                    <div>
+                        <p class="eyebrow">OVERVIEW</p>
+                        <h2>Make Today Productive!</h2>
+                        <p>Organize your work and achieve your goals.</p>
+                    </div>
 
-                    <button type="submit" id="save-task-btn">
-                        Save Task
+                    <button id="add-task-btn">
+                        + Add New Task
                     </button>
 
-                    <button type="button" id="cancel-task-btn">
-                        Cancel
-                    </button>
-
-                </form>
-            </div>
-
-
-            <!-- Task Filters -->
-            <div class="task-section">
-
-                <div class="task-heading">
-                    <h2>My Tasks</h2>
-
-                    <select id="filter-status">
-                        <option value="All">All Tasks</option>
-                        <option value="Pending">Pending</option>
-                        <option value="In Progress">In Progress</option>
-                        <option value="Completed">Completed</option>
-                    </select>
                 </div>
 
-                <!-- Task List -->
-                <div id="task-list">
-                    <p>No tasks available. Add your first task!</p>
+                <!-- Task Summary -->
+                <div class="summary-cards">
+
+                    <div class="summary-card total-card">
+                        <div class="summary-icon">▤</div>
+                        <h3>Total Tasks</h3>
+                        <p id="total-count">0</p>
+                        <span class="summary-description">All your tasks</span>
+                    </div>
+
+                    <div class="summary-card pending-card">
+                        <div class="summary-icon">◷</div>
+                        <h3>Pending</h3>
+                        <p id="pending-count">0</p>
+                        <span class="summary-description">Waiting to start</span>
+                    </div>
+
+                    <div class="summary-card progress-card">
+                        <div class="summary-icon">↗</div>
+                        <h3>In Progress</h3>
+                        <p id="progress-count">0</p>
+                        <span class="summary-description">Currently working</span>
+                    </div>
+
+                    <div class="summary-card completed-card">
+                        <div class="summary-icon">✓</div>
+                        <h3>Completed</h3>
+                        <p id="completed-count">0</p>
+                        <span class="summary-description">Successfully done</span>
+                    </div>
+
                 </div>
 
-            </div>
+                <!-- Add / Edit Task Form -->
+                <div id="task-form-container" hidden>
 
-        </main>
+                    <h2 id="task-form-title">Create New Task</h2>
 
-        <footer>
-            <p>© 2026 TaskFlow. All Rights Reserved.</p>
-        </footer>
+                    <form id="task-form">
 
-    </section>
+                        <input type="hidden" id="task-id">
 
+                        <label for="task-title">Task Title</label>
+                        <input type="text" id="task-title"
+                            placeholder="Enter task title" required>
+
+                        <label for="task-description">Description</label>
+                        <textarea id="task-description"
+                            placeholder="Enter task description"></textarea>
+
+                        <label for="task-date">Due Date</label>
+                        <input type="date" id="task-date" required>
+
+                        <label for="task-status">Status</label>
+                        <select id="task-status">
+                            <option value="Pending">Pending</option>
+                            <option value="In Progress">In Progress</option>
+                            <option value="Completed">Completed</option>
+                        </select>
+
+                        <button type="submit" id="save-task-btn">
+                            Save Task
+                        </button>
+
+                        <button type="button" id="cancel-task-btn">
+                            Cancel
+                        </button>
+
+                    </form>
+                </div>
+
+                <!-- Task Section -->
+                <section class="task-section" id="my-tasks">
+
+                    <div class="task-heading">
+
+                        <div>
+                            <p class="eyebrow">YOUR WORK</p>
+                            <h2>My Tasks</h2>
+                            <p>Manage and track your daily activities.</p>
+                        </div>
+
+                        <div class="filter-control">
+                            <label for="filter-status">Filter:</label>
+
+                            <select id="filter-status">
+                                <option value="All">All Tasks</option>
+                                <option value="Pending">Pending</option>
+                                <option value="In Progress">In Progress</option>
+                                <option value="Completed">Completed</option>
+                            </select>
+                        </div>
+
+                    </div>
+
+                    <!-- Task List -->
+                    <div id="task-list">
+                        <p>No tasks available. Add your first task!</p>
+                    </div>
+
+                </section>
+
+            </main>
+
+            <footer>
+                <p>© 2026 TaskFlow. All Rights Reserved.</p>
+                <p>Made for better productivity ✦</p>
+            </footer>
+
+        </div>
+
+    </div>
+
+</section>
+
+  
     <script src="script.js"></script>
 
 </body>
